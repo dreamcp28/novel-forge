@@ -10,7 +10,9 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        python-version: ["3.9", "3.12"]
+        # 注：runner 已升级 Ubuntu 26.04，Python 3.9 已 EOL 且无法安装；
+        # 代码仅用标准库，本地 ≥3.9 仍可运行，CI 覆盖 3.11 / 3.13。
+        python-version: ["3.11", "3.13"]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

@@ -34,7 +34,7 @@ python3 tests/test_smoke.py          # 内置端到端夹具测试，全绿才�
 
 ## 环境要求
 
-- Python ≥ 3.9（仅标准库，无第三方依赖）
+- Python ≥ 3.9（仅标准库，无第三方依赖；CI 在 3.11 / 3.13 上验证）
 - Claude Code（子智能体调度）
 
 ## 许可
