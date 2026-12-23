@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.9", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: 语法检查
+        run: python -m py_compile scripts/new_novel.py scripts/validate_all.py scripts/archive_rollover.py tests/test_smoke.py
+      - name: 冒烟测试
+        run: python tests/test_smoke.py
+      - name: 脱敏扫描（仓库严禁小说内容与个人信息）
+        run: |
+          HITS=$(grep -rInE '大虞|高三哥哥|破局|萧惊鸿|周野|雷万山|鲁大锤|沈青禾|万山堂|shadow_ledger|0006258|aistory' \
+            --exclude-dir=.git . || true)
+          if [ -n "$HITS" ]; then echo "$HITS"; exit 1; fi
+          echo "✅ 脱敏扫描通过"

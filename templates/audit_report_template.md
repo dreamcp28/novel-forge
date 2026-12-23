@@ -15,5 +15,10 @@
 
 ## 三、 状态机增量 JSON 片段（仅 hook_editor 预判通过时输出）
 ```json
-{}
+{
+  "new_facts": [
+    { "fact": "一句话硬事实", "evidence": "正文原句引用", "affects": "影响的字段/台账" }
+  ]
+}
 ```
+> `new_facts`：正文已写出但 `active_state.json` 与 `world_bible/` 均未记录的硬事实，回流登记防后续章节自相矛盾；无则给空数组。

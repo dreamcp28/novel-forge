@@ -30,7 +30,8 @@ novel-forge/
 ├── templates/
 │   ├── BOOK_RULES_template.md      ← 题材规则插件（7 模块，题材即插件）
 │   ├── beats_template.md           ← 单章四幕节拍表模板
-│   ├── audit_report_template.md    ← 双盲质检报告模板
+│   ├── audit_report_template.md    ← 双盲质检报告模板（含 new_facts 硬事实回流）
+│   ├── volume_review_template.md   ← 卷级复盘三派工模板（删减诊断/读者面板/Elo）
 │   ├── state_template.json         ← 状态机初始骨架
 │   ├── ledgers_template.md         ← 伏笔台账初始骨架
 │   └── register_gauge_template.md  ← 人物语体六档表模板（T0–T5）
@@ -43,6 +44,8 @@ novel-forge/
 │   ├── validate_all.py       ← 确定性硬校验闸门（含机械 slop 扫描）
 │   ├── slop_patterns_cn.md   ← 中文 AI 味正则模式库（validate_all 数据源之一）
 │   └── archive_rollover.py   ← 冷热状态迁移辅助（10 万字体量时用）
+├── tests/
+│   └── test_smoke.py         ← 端到端冒烟测试（CI 调用）
 ├── docs/
 │   ├── WORKFLOW_SOP.md       ← 0→1 冷启动 + 工业化连载全流程手册
 │   ├── EVALUATION_GUIDE.md   ← 评分校准锚点与停止条件（防分数膨胀）
@@ -96,6 +99,8 @@ Phase 4  hook_editor 出状态机增量 JSON ──→ 【人工确认】原子�
 
 ## 许可与致谢
 
-本框架为原创方法论的工程化沉淀， Ideas 参考自两个开源项目的公开文档与实测数据（未复制任何代码）：
+本框架以 [MIT License](LICENSE) 开源。方法论 Ideas 参考自两个开源项目的公开文档与实测数据（未复制任何代码）：
 - [Biz Novel Studio (AI-Novel-Writing-Assistant)](https://github.com/ExplosiveCoderflome/AI-Novel-Writing-Assistant)：审校分层、伏笔五态机、writer 禁投清单、用量护栏思想。
 - [NousResearch/autonovel](https://github.com/NousResearch/autonovel)：机械 slop 扫描、评分校准锚点、对抗式删减、读者面板、停止条件工程、实测数据。
+
+欢迎贡献：见 [CONTRIBUTING.md](CONTRIBUTING.md)（slop 模式库扩充与题材插件是最高优先级）。

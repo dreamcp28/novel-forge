@@ -23,6 +23,16 @@
 
 karpathy/autoresearch 式全自动小说流水线，1.7k stars，Python，已产出 79k 词小说。⚠️ 无 LICENSE（默认保留所有权利），只借鉴思想与公开实测数据。
 
+### 其 TODO 清单的处置（PIPELINE.md "WHAT NEEDS BUILDING FOR FULL AUTOMATION"，2026-12-23 核对）
+
+| autonovel 待办 | 本框架处置 |
+| --- | --- |
+| run_pipeline.py 全自动编排器（含 plateau 检测） | **不建**：本框架的编排器就是 Claude 主线会话（见 README 设计原则 1），全自动编排与"人工确认门结构性存在"的定位冲突；plateau 检测已落在 `docs/EVALUATION_GUIDE.md` 第二节 + 根 `CLAUDE.md` Phase 3 智能停止条件 |
+| gen_brief.py 自动生成返工简报 | **不建**：返工简报由主线把审计报告翻译为行级指令（SOP 派工纪律），LLM 主线本来就在环内，独立脚本反而多一跳 |
+| apply_cuts.py 批量删减执行器 | **不做**：与"删减建议只诊断、采纳由人工裁定"的裁定权结构冲突（见 EVALUATION_GUIDE 第三节） |
+| 清理 master 分支（合并工具/剥离故事内容/补 .env.example） | **已完成同类事项**：本框架从一开始就是脱敏抽离（`novels/` 永不入库，`.gitignore` 兜底），故事内容零残留 |
+| voice_fingerprint / build_arc_summary / build_outline 等 | 对应能力由 showrunner（节拍）与 architect（卷纲）承担，无需移植 |
+
 ### 已融合
 | 机制 | 来源位置 | 融合到 |
 | --- | --- | --- |
@@ -32,7 +42,7 @@ karpathy/autoresearch 式全自动小说流水线，1.7k stars，Python，已产
 | 对抗式删减（强制删 500 字分类诊断；OVER-EXPLAIN≈32%、REDUNDANT≈26%） | `adversarial_edit.py` | `docs/EVALUATION_GUIDE.md` 第三节（卷级复盘可选通道） |
 | 4-persona 读者面板（只修 3/4 共识项） | `reader_panel.py` | `docs/EVALUATION_GUIDE.md` 第四节（人工抽检辅助） |
 | Elo 锦标赛替代绝对打分 | `compare_chapters.py` | `docs/EVALUATION_GUIDE.md` 第五节 |
-| new_canon_entries 硬事实回流 | evaluate.py 输出字段 | 记录为待办（建议给 hook_editor 增量 JSON 加 `new_facts` 字段） |
+| new_canon_entries 硬事实回流 | evaluate.py 输出字段 | `hook_editor.md` 增量 JSON `new_facts` 字段（已落地，见待办清单） |
 
 ### 实测数据摘录（调参依据，出自 PIPELINE.md）
 - 新鲜度衰减：ch1-6 分 > ch7+ 分；每卷开卷应向 writer 重申反模式清单。
@@ -50,7 +60,7 @@ karpathy/autoresearch 式全自动小说流水线，1.7k stars，Python，已产
 
 ## 待办（下一轮迭代候选）
 
-- [ ] hook_editor 增量 JSON 增加 `new_facts` 字段（硬事实回流，来源 autonovel）
-- [ ] continuity_auditor / hook_editor prompt 写入评分锚点三件套（对标作品/中位分/最弱句引用）
-- [ ] 卷级复盘脚本化：对抗式删减 + 4-persona 面板的派工模板
-- [ ] 单章 token 用量观测（记录每次派工的调用规模，人工汇总）
+- [x] hook_editor 增量 JSON 增加 `new_facts` 字段（硬事实回流，来源 autonovel）→ 已落地：`hook_editor.md` output_contract + `audit_report_template.md` 第三节（2026-12-23）
+- [x] continuity_auditor / hook_editor prompt 写入评分锚点三件套（对标作品/中位分/最弱句引用）→ 已落地：两个审计岗新增 `<scoring_anchors>` 节（2026-12-23）
+- [x] 卷级复盘脚本化：对抗式删减 + 4-persona 面板的派工模板 → 已落地：`templates/volume_review_template.md`（2026-12-23）
+- [x] 单章 token 用量观测（记录每次派工的调用规模，人工汇总）→ 已落地：`state/` 侧人工台账约定，见 `docs/WORKFLOW_SOP.md` 派工纪律（2026-12-23）
