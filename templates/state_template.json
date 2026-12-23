@@ -1,0 +1,19 @@
+{
+  "chapter": "ch000",
+  "status": "initialized",
+  "date": "",
+  "cash": 0,
+  "prepaid_liabilities": 0,
+  "net_worth": 0,
+  "debts": 0,
+  "inventory": {},
+  "f_hooks": {},
+  "characters_dynamic": {},
+  "speech_tiers": {},
+  "lock": {
+    "locked_by": null,
+    "locked_at": null
+  },
+  "last_800_summary": "",
+  "new_entities_ref": []
+}

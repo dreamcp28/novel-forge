@@ -1,0 +1,66 @@
+{
+  "type": "object",
+  "required": [
+    "chapter",
+    "status",
+    "date",
+    "cash",
+    "prepaid_liabilities",
+    "net_worth",
+    "debts",
+    "inventory",
+    "f_hooks",
+    "characters_dynamic",
+    "lock",
+    "last_800_summary",
+    "new_entities_ref"
+  ],
+  "properties": {
+    "chapter": {
+      "type": "string",
+      "pattern": "^ch[0-9]{3}$"
+    },
+    "status": {
+      "type": "string"
+    },
+    "date": {
+      "type": "string"
+    },
+    "cash": {
+      "type": "number"
+    },
+    "prepaid_liabilities": {
+      "type": "number",
+      "minimum": 0
+    },
+    "net_worth": {
+      "type": "number"
+    },
+    "debts": {
+      "type": "number",
+      "minimum": 0
+    },
+    "inventory": {
+      "type": "object"
+    },
+    "f_hooks": {
+      "type": "object"
+    },
+    "characters_dynamic": {
+      "type": "object"
+    },
+    "lock": {
+      "type": "object"
+    },
+    "last_800_summary": {
+      "type": "string",
+      "minLength": 50
+    },
+    "new_entities_ref": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}
